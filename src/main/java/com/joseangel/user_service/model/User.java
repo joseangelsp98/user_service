@@ -3,6 +3,7 @@ package com.joseangel.user_service.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -22,11 +23,17 @@ public class User {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false, unique = true)
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Column(nullable = false)
     private String password;
+
+    @Column(nullable = false)
+    private boolean enabled = true;
+
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
@@ -36,24 +43,14 @@ public class User {
     )
     private Set<Role> roles = new HashSet<>();
 
-    @Column(nullable = false)
-    private boolean enabled = true;
-
-    @Column(nullable = false, updatable = false)
-    private Long createdAt;
-
-    @Column(nullable = false)
-    private Long updatedAt;
-
     @PrePersist
-    public void prePersist() {
-        long now = System.currentTimeMillis();
-        createdAt = now;
-        updatedAt = now;
+    public void onCreate() {
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     @PreUpdate
-    public void preUpdate() {
-        updatedAt = System.currentTimeMillis();
+    public void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
     }
 }
