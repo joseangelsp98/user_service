@@ -1,3 +1,9 @@
 package com.joseangel.user_service.dto.auth;
 
-public record LoginRequest(String email, String password) {}
+import lombok.Data;
+
+@Data
+public class LoginRequest {
+    private String username;
+    private String password;
+}
